@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9fb7e0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Minha manhã</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#15131c);--card:light-dark(#ffffff,#1e1b27);--ink:light-dark(#1f2330,#ece9f2);--soft:light-dark(#5d6273,#a7a2b6);--line:light-dark(#e7e3dc,#2c2838);--acc:light-dark(#d9643a,#f0956c);--sky:light-dark(#f6d7bf,#2a2240)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 16px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;min-height:340px;display:flex;align-items:flex-end;background:var(--sky)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;padding-block:28px;padding-top:max(28px,env(safe-area-inset-top))}
+.hi{font-size:clamp(34px,6vw,52px);font-weight:800;color:#1f2330}
+:root[data-theme=dark] .hi,:root[data-theme=dark] .dt{color:#f4efe8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hi,:root:not([data-theme=light]) .dt{color:#f4efe8}}
+.dt{font-size:18px;font-weight:600;color:#3a3540;margin-top:6px}
+.nav{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.nav button{background:rgba(255,255,255,.75);border-color:transparent;color:#1f2330}
+.st{font-size:14px;color:var(--soft);margin-top:10px;min-height:22px}
+</style>
+<header class="hero">
+<svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb7e0"/><stop offset=".55" stop-color="#f3c6a8"/><stop offset="1" stop-color="#f8dcc4"/></linearGradient>
+<radialGradient id="sn" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4d6"/><stop offset=".6" stop-color="#ffd58f"/><stop offset="1" stop-color="#ffd58f" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="400" fill="url(#sk)"/>
+<circle cx="860" cy="250" r="150" fill="url(#sn)"/>
+<circle cx="860" cy="250" r="58" fill="#fff1cf"/>
+<path d="M0 270 C180 220 320 250 470 228 C640 205 760 250 900 236 C1020 224 1110 240 1200 230 L1200 400 L0 400Z" fill="#c9a9c8" opacity=".7"/>
+<path d="M0 300 C160 270 300 300 460 286 C640 270 780 310 960 292 C1080 281 1150 290 1200 286 L1200 400 L0 400Z" fill="#9c86b4" opacity=".75"/>
+<path d="M0 340 C200 318 380 350 600 334 C820 318 1000 352 1200 336 L1200 400 L0 400Z" fill="#6e6497"/>
+<path d="M610 120 q14 -10 28 0 q14 -10 28 0" fill="none" stroke="#5b5070" stroke-width="3" stroke-linecap="round"/>
+<path d="M690 92 q10 -7 20 0 q10 -7 20 0" fill="none" stroke="#5b5070" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
+<div class="wrap"><div class="read">
+<h1 class="hi" id="hi">Bom dia, João</h1>
+<div class="dt" id="dt"></div>
+<div class="nav"><button id="prev" aria-label="Dia anterior">‹ Dia anterior</button><button id="today">Hoje</button><button id="next" aria-label="Próximo dia">Próximo ›</button></div>
+</div></div>
+</header>
+
+<style>
+.sec{padding-block:clamp(24px,4vw,44px)}
+.sec h2{font-size:clamp(24px,3.4vw,30px);font-weight:800;margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 18px}
+.read{max-width:680px;margin:0 auto}
+.flow{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,36px)}
+.part{padding-block:22px;border-top:1px solid var(--line)}
+.part:first-child{border-top:0;padding-top:4px}
+.part:last-child{padding-bottom:4px}
+.lb{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--acc);margin-bottom:10px}
+.lb::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.part p{margin:0 0 10px}
+.part p:last-child{margin-bottom:0}
+.lead{font-size:19px;font-weight:600;line-height:1.45}
+.tt{font-size:22px;font-weight:800;line-height:1.2}
+.mut{color:var(--soft);font-size:14px}
+.do{background:var(--bg);border-radius:14px;padding:12px 14px;margin-top:12px}
+.do b{display:block;font-size:13px;color:var(--acc);margin-bottom:2px}
+.rv{background:transparent;border:1px solid var(--acc);color:var(--acc);font-weight:700;margin-top:4px}
+.ans{animation:fd .5s ease}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}}
+.qt{font-size:21px;font-weight:600;line-height:1.45}
+.vs{font-size:18px;font-style:italic;line-height:1.55}
+.empty{text-align:center;padding:12px 0}
+.empty button{background:var(--acc);color:#fff;border-color:transparent;font-weight:700;margin-top:10px}
+</style>
+<section class="sec wrap" id="msg">
+<div class="read">
+<h2>Mensagem do dia</h2>
+<p class="sub" id="msub">Uma coisa para descobrir, uma para aprender e uma para guardar no coração.</p>
+<div id="mbox" class="flow"><div class="empty"><p>Carregando a mensagem…</p></div></div>
+<p class="st" id="mst"></p>
+</div>
+</section>
+
+<style>
+.rot{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.chk{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.chk:has(input:checked){border-color:var(--acc)}
+.chk:has(input:checked) span{color:var(--soft);text-decoration:line-through}
+.bar{height:8px;background:var(--line);border-radius:99px;margin-top:14px;overflow:hidden}
+.sv{font-size:13px;color:var(--soft);min-height:20px;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .3s}
+</style>
+<section class="sec wrap"><div class="read">
+<h2>Rotina da manhã</h2>
+<p class="sub">Pequeno, todo dia. É assim que a mente volta a ficar forte.</p>
+<div class="rot" id="rot"></div>
+<div class="bar"><i id="rbar"></i></div>
+<p class="sv" id="sv"></p>
+</div></section>
+
+
+<style>
+.hist{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.hist button{flex:none;width:58px;min-height:64px;padding:6px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px}
+.hist b{font-size:18px}
+.hist .on{background:var(--acc);color:#fff;border-color:transparent}
+.hist .cur{outline:2px solid var(--ink);outline-offset:2px}
+footer{color:var(--soft);font-size:13px;padding-block:24px 40px}
+</style>
+<section class="sec wrap"><div class="read">
+<h2>Últimos 14 dias</h2>
+<p class="sub">Dias pintados são os dias em que você fez a rotina da manhã.</p>
+<div class="hist" id="hist"></div>
+</div></section>
+<footer class="wrap read">O diário fica no seu caderno, escrito à mão. A rotina fica salva neste celular. A mensagem do dia é escrita pelo Claude.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fromKey=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const DIAS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const ROT=[['r1','30 minutos sem celular ao acordar'],['r2','Ler a Bíblia (Provérbios do dia)'],['r3','Ler 10 páginas do livro'],['r4','Escrever gratidão e objetivos']];
+let todayKey=key(new Date()),cur=todayKey,msgs={};
+const LS='minha-manha-rotina';
+const load=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}};
+const store=o=>{try{localStorage.setItem(LS,JSON.stringify(o));return true}catch(e){return false}};
+
+$('rot').innerHTML=ROT.map(([id,t])=>`<label class="chk"><input type="checkbox" id="${id}"><span>${t}</span></label>`).join('');
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function part(label,kids){const p=el('div','part');p.append(el('div','lb',label));kids.forEach(k=>k&&p.append(k));return p}
+
+function header(){
+  const d=fromKey(cur);
+  $('dt').textContent=DIAS[d.getDay()].replace(/^./,c=>c.toUpperCase())+', '+d.getDate()+' de '+MESES[d.getMonth()]+' de '+d.getFullYear();
+  $('hi').textContent=cur===todayKey?'Bom dia, João':'Seu dia '+d.getDate()+'/'+pad(d.getMonth()+1);
+  $('next').disabled=cur>=todayKey;
+}
+function renderMsg(){
+  const m=msgs[cur],box=$('mbox');box.textContent='';
+  if(!m){
+    const e=el('div','empty');
+    e.append(el('p',null,cur===todayKey?'A mensagem de hoje chega às 6h44. Volte daqui a pouco.':'Não há mensagem salva para este dia.'));
+    box.append(e);$('msub').textContent='Leia com calma, de cima para baixo.';return;
+  }
+  $('msub').textContent=m.saudacao||'Leia com calma, de cima para baixo.';
+  const cu=[];
+  if(m.gancho){cu.push(el('p','lead',m.gancho));const b=el('button','rv','Revelar a resposta');b.id='rev';b.onclick=()=>b.replaceWith(el('p','ans',m.curiosidade||''));cu.push(b)}
+  else cu.push(el('p','lead',m.curiosidade||''));
+  box.append(part('Você sabia?',cu));
+  const le=[m.titulo?el('p','tt',m.titulo):null,el('p','mut',m.tema||''),el('p',null,m.licao||'')];
+  if(m.pratica){const d=el('div','do');d.append(el('b',null,'Para hoje'),el('span',null,m.pratica));le.push(d)}
+  box.append(part('Aprenda hoje',le));
+  box.append(part('Frase do dia',[el('p','qt','“'+(m.frase||'')+'”'),el('p','mut','— '+(m.autor||''))]));
+  box.append(part('Palavra do dia',[el('p','vs',m.versiculo||''),el('p','mut',(m.referencia||'')+(m.traducao?' · '+m.traducao:'')),m.reflexao?el('p',null,m.reflexao):null]));
+  if(m.pergunta)box.append(part('Para o seu caderno',[el('p','lead',m.pergunta),el('p','mut','Responda à mão, com calma.')]));
+}
+function rot(){const o=load()[cur]||{};ROT.forEach(([id])=>$(id).checked=!!o[id]);rbar()}
+function rbar(){const n=ROT.filter(r=>$(r[0]).checked).length;$('rbar').style.width=(n/ROT.length*100)+'%'}
+document.addEventListener('change',e=>{
+  if(!ROT.some(r=>r[0]===e.target.id))return;
+  const all=load(),o={};ROT.forEach(([id])=>{if($(id).checked)o[id]=true});
+  if(Object.keys(o).length)all[cur]=o;else delete all[cur];
+  $('sv').textContent=store(all)?'Salvo neste celular.':'Não consegui salvar agora.';rbar();hist();
+});
+function hist(){
+  const all=load(),out=[],base=fromKey(todayKey);
+  for(let i=13;i>=0;i--){const d=new Date(base);d.setDate(base.getDate()-i);const k=key(d);
+    out.push(`<button data-k="${k}" class="${all[k]?'on':''} ${k===cur?'cur':''}" aria-label="${d.getDate()} de ${MESES[d.getMonth()]}"><span>${DIAS[d.getDay()].slice(0,3)}</span><b>${d.getDate()}</b></button>`)}
+  $('hist').innerHTML=out.join('');
+}
+$('hist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.k)});
+function go(k){cur=k;header();rot();hist();renderMsg();$('sv').textContent=''}
+$('prev').onclick=()=>{const d=fromKey(cur);d.setDate(d.getDate()-1);go(key(d))};
+$('next').onclick=()=>{const d=fromKey(cur);d.setDate(d.getDate()+1);if(key(d)<=todayKey)go(key(d))};
+$('today').onclick=()=>go(todayKey);
+async function fetchMsgs(){
+  try{const r=await fetch('mensagens.json?t='+Date.now(),{cache:'no-store'});if(r.ok){msgs=await r.json();renderMsg()}}
+  catch(e){if(!Object.keys(msgs).length){$('mst').textContent='Sem internet agora. A mensagem aparece quando a conexão voltar.';renderMsg()}}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){const t=key(new Date());if(t!==todayKey){todayKey=t;go(t)}fetchMsgs()}});
+go(todayKey);fetchMsgs();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
